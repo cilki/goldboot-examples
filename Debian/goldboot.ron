@@ -1,0 +1,19 @@
+Debian(
+    arch: Arch(Amd64),
+    size: Size("20 GiB"),
+    edition: Trixie,
+    hostname: (hostname: "debianbox"),
+    root_password: plaintext("changeme"),
+    timezone: Timezone("UTC"),
+    locale: (
+        keyboard: "us",
+        language: "en_US",
+        encoding: "UTF-8",
+    ),
+    ntp: Ntp(true),
+    packages: Packages(["git", "curl", "vim"]),
+    iso: (
+        url: "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/debian-13.4.0-amd64-netinst.iso",
+        checksum: Some("sha256:0b813535dd76f2ea96eff908c65e8521512c92a0631fd41c95756ffd7d4896dc"),
+    ),
+)

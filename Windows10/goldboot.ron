@@ -1,0 +1,17 @@
+// Windows ISOs must be obtained separately from Microsoft.
+// See: https://www.microsoft.com/en-us/software-download/windows10ISO
+Windows10(
+    arch: Arch(Amd64),
+    size: Size("64 GiB"),
+    hostname: (hostname: "win10box"),
+    timezone: Timezone("UTC"),
+    locale: (
+        keyboard: "us",
+        language: "en_US",
+        encoding: "UTF-8",
+    ),
+    iso: (
+        url: "file:///path/to/Win10.iso",
+        checksum: None,
+    ),
+)

@@ -1,0 +1,18 @@
+// Windows ISOs must be obtained separately from Microsoft.
+// See: https://www.microsoft.com/en-us/software-download/windows11
+// Note: Windows 11 requires TPM 2.0. goldboot bypasses this automatically in VMs.
+Windows11(
+    arch: Arch(Amd64),
+    size: Size("64 GiB"),
+    hostname: (hostname: "win11box"),
+    timezone: Timezone("UTC"),
+    locale: (
+        keyboard: "us",
+        language: "en_US",
+        encoding: "UTF-8",
+    ),
+    iso: (
+        url: "file:///path/to/Win11.iso",
+        checksum: None,
+    ),
+)

@@ -1,0 +1,19 @@
+AlpineLinux(
+    size: Size("8 GiB"),
+    edition: Standard,
+    hostname: (hostname: "alpinebox"),
+    release: V3_23,
+    root_password: plaintext("changeme"),
+    timezone: Timezone("UTC"),
+    locale: (
+        keyboard: "us",
+        language: "en_US",
+        encoding: "UTF-8",
+    ),
+    ntp: Ntp(true),
+    packages: Packages(["git", "curl", "bash"]),
+    iso: (
+        url: "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-standard-3.23.3-x86_64.iso",
+        checksum: Some("sha256:966d6bf4d4c79958d43abde84a3e5bbeb4f8c757c164a49d3ec8432be6d36f16"),
+    ),
+)

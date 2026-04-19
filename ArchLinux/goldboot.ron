@@ -1,0 +1,32 @@
+ArchLinux(
+    arch: Arch(Amd64),
+    size: Size("10 GiB"),
+    hostname: (
+        hostname: "archbox",
+    ),
+    root_password: plaintext("changeme"),
+    timezone: Timezone("UTC"),
+    locale: (
+        keyboard: "us",
+        language: "en_US",
+        encoding: "UTF-8",
+    ),
+    kernels: ArchLinuxKernels([
+            "linux",
+        ]),
+    packages: Packages([
+            "git",
+            "vim",
+            "htop",
+        ]),
+    ntp: Ntp(true),
+    bootloader: (
+        kind: grub,
+        uki: false,
+        removable: true,
+    ),
+    swap: (
+        enabled: false,
+        algorithm: "zstd",
+    ),
+)
