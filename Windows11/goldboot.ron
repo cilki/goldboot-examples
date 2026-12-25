@@ -1,18 +1,28 @@
 // Windows ISOs must be obtained separately from Microsoft.
 // See: https://www.microsoft.com/en-us/software-download/windows11
-// Note: Windows 11 requires TPM 2.0. goldboot bypasses this automatically in VMs.
+// Note: Windows 11 requires TPM 2.0, which the registry emulates with swtpm.
+//
+// Upload the ISO to the registry before building:
+//   goldboot iso push Win11_24H2_English_x64.iso windows-11:24h2-amd64
 Windows11(
-    arch: Arch(Amd64),
-    size: Size("64 GiB"),
-    hostname: (hostname: "win11box"),
-    timezone: Timezone("UTC"),
-    locale: (
+    name: "windows-11",
+    arch: Amd64,
+    minimum_size: "64 GiB",
+    hostname: "win11box",
+    edition: "Windows 11 Pro",
+    timezone: "UTC",
+    locale: Locale(
         keyboard: "us",
         language: "en_US",
         encoding: "UTF-8",
     ),
-    iso: (
-        url: "file:///path/to/Win11.iso",
+    users: [
+        WindowsUser(username: "user", password: "changeme", administrator: true),
+    ],
+    chocolatey: ["git", "7zip"],
+    debloat: Win11Debloat(parameters: ["-RunDefaults"]),
+    iso: Iso(
+        url: "registry:windows-11:24h2-amd64",
         checksum: None,
     ),
 )

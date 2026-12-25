@@ -1,0 +1,12 @@
+TinyCore(
+    name: "tiny-core",
+    minimum_size: "2 GiB",
+    edition: CorePure64,
+    release: r#17.1,
+    hostname: "tinycorebox",
+    users: [
+        UnixUser(username: "root", password: Plaintext("changeme")),
+        UnixUser(username: "user", password: Plaintext("changeme"), sudo: true),
+    ],
+    packages: ["git", "curl"],
+)

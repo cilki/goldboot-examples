@@ -1,0 +1,13 @@
+name: TinyCore
+on:
+  schedule:
+    - cron:  '0 5 * * 5'
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      example: TinyCore
+    permissions:
+      contents: write

@@ -1,31 +1,27 @@
 ArchLinux(
-    arch: Arch(Amd64),
-    size: Size("10 GiB"),
-    hostname: (
-        hostname: "archbox",
-    ),
-    root_password: plaintext("changeme"),
-    timezone: Timezone("UTC"),
-    locale: (
+    name: "arch-linux",
+    arch: Amd64,
+    minimum_size: "10 GiB",
+    hostname: "archbox",
+    users: [
+        UnixUser(username: "root", password: Plaintext("changeme")),
+        UnixUser(username: "user", password: Plaintext("changeme"), sudo: true),
+    ],
+    timezone: "UTC",
+    locale: Locale(
         keyboard: "us",
         language: "en_US",
         encoding: "UTF-8",
     ),
-    kernels: ArchLinuxKernels([
-            "linux",
-        ]),
-    packages: Packages([
-            "git",
-            "vim",
-            "htop",
-        ]),
-    ntp: Ntp(true),
-    bootloader: (
+    kernels: ["linux"],
+    packages: ["git", "vim", "htop"],
+    ntp: true,
+    bootloader: ArchLinuxBootloader(
         kind: grub,
         uki: false,
         removable: true,
     ),
-    swap: (
+    swap: ArchLinuxSwap(
         enabled: false,
         algorithm: "zstd",
     ),

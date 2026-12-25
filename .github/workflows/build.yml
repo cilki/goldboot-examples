@@ -1,0 +1,74 @@
+name: Build
+on:
+  workflow_call:
+    inputs:
+      example:
+        description: Directory of the example to build
+        required: true
+        type: string
+
+env:
+  EXAMPLE: ${{ inputs.example }}
+  GOLDBOOT_REGISTRY: http://127.0.0.1:3000
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Start the registry
+      run: |
+        docker run --detach --name goldboot-registry \
+          --device /dev/kvm \
+          --network host \
+          --volume /var/lib/goldboot-registry \
+          cilki/goldboot-registry:latest --bind 127.0.0.1:3000
+        curl --silent --fail --output /dev/null \
+          --retry 30 --retry-delay 1 --retry-connrefused \
+          "$GOLDBOOT_REGISTRY/v1/images"
+
+    - name: Build the image
+      run: |
+        docker run --rm \
+          --network host \
+          --env GOLDBOOT_REGISTRY \
+          --volume "$PWD:/root:ro" \
+          cilki/goldboot:latest build --tag ci "$EXAMPLE"
+
+    - name: Save the screenshot
+      run: |
+        name=$(curl --silent --fail "$GOLDBOOT_REGISTRY/v1/images" | jq --exit-status --raw-output '.images[0].name')
+        curl --silent --fail --output "$EXAMPLE/screenshot.png" \
+          "$GOLDBOOT_REGISTRY/v1/images/$name/tags/ci/screenshot"
+
+    - name: Show the registry log
+      if: failure()
+      run: docker logs goldboot-registry
+
+    # The image only exists in the registry's volume
+    - name: Remove the image
+      if: always()
+      run: docker rm --force --volumes goldboot-registry
+
+    - name: Commit the screenshot
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add "$EXAMPLE/screenshot.png"
+        if git diff --cached --quiet; then
+          exit 0
+        fi
+        git commit --message "ci: update $EXAMPLE screenshot"
+
+        # The other examples push their screenshots around the same time
+        for attempt in 1 2 3 4 5; do
+          if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+            exit 0
+          fi
+          sleep $((attempt * 10))
+        done
+        exit 1

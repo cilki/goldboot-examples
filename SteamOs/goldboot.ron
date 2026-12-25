@@ -1,0 +1,10 @@
+SteamOs(
+    name: "steam-os",
+    minimum_size: "16 GiB",
+    hostname: "steambox",
+    users: [
+        UnixUser(username: "root", password: Plaintext("changeme")),
+        UnixUser(username: "deck", password: Plaintext("changeme")),
+    ],
+    packages: ["htop"],
+)

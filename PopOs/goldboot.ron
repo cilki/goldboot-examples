@@ -1,0 +1,20 @@
+PopOs(
+    name: "pop-os",
+    arch: Amd64,
+    minimum_size: "25 GiB",
+    release: r#24.04,
+    edition: Generic,
+    hostname: "popbox",
+    user: PopOsUser(username: "user", password: "changeme"),
+    users: [
+        UnixUser(username: "root", password: Plaintext("changeme")),
+    ],
+    timezone: "UTC",
+    locale: Locale(
+        keyboard: "us",
+        language: "en_US",
+        encoding: "UTF-8",
+    ),
+    ntp: true,
+    packages: ["git", "curl", "vim"],
+)

@@ -1,0 +1,10 @@
+NixOs(
+    name: "nixos",
+    arch: Amd64,
+    minimum_size: "16 GiB",
+    configuration: "configuration.nix",
+    partition_layout: Uefi,
+    post_steps: [
+        Shell(command: "nix-collect-garbage --delete-old"),
+    ],
+)

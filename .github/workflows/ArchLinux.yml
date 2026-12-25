@@ -6,12 +6,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - uses: fossable/goldboot-action@main
-      with:
-        context: ArchLinux
-        output: ArchLinux.gb
-        log-level: debug
-        # output: gb://pub.goldboot.org/default/ArchLinux
+    uses: ./.github/workflows/build.yml
+    with:
+      example: ArchLinux
+    permissions:
+      contents: write

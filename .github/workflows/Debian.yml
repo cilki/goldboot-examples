@@ -6,12 +6,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-    - uses: fossable/goldboot-action@main
-      with:
-        context: Debian
-        output: Debian.gb
-        log-level: debug
-        # output: gb://pub.goldboot.org/default/Debian
+    uses: ./.github/workflows/build.yml
+    with:
+      example: Debian
+    permissions:
+      contents: write
